@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #0b0b0c;
+  --steel: #8a8f98;
+  --bone: #f2f0eb;
+  --volt: #ccf019;
+  --font-display: "GGX89", "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "GGX89", "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-accent: "GGX89", "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--bone);
+  font-family: var(--font-sans);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-y: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--bone);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-accent {
+  font-family: var(--font-accent);
+  font-style: normal;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile heavy press for the single primary CTA button */
+.btn-weighted {
+  transition:
+    transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 3px 0 0 #708509, 0 12px 26px -10px rgba(0, 0, 0, 0.8);
+}
+
+.btn-weighted:hover {
+  background-color: #d8f83d;
+}
+
+.btn-weighted:active {
+  transform: translateY(2px) scale(0.988);
+  box-shadow: 0 1px 0 0 #708509, 0 4px 10px -6px rgba(0, 0, 0, 0.9);
+}
+
+.btn-weighted:focus-visible {
+  outline: 2px solid var(--bone);
+  outline-offset: 3px;
+}
+
+/* GPU-composited beat transitions (zero layout thrash during scroll) */
+.beat-layer {
+  will-change: transform, opacity;
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Crisp line-by-line vertical masked reveal for editorial headings */
+.line-clip {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.line-inner {
+  display: block;
+  transform: translate3d(0, 108%, 0);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.line-inner[data-visible="true"] {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beat-layer {
+    transition: opacity 180ms ease;
+    transform: none !important;
+  }
+  .btn-weighted {
+    transition: background-color 150ms ease;
+  }
+  .btn-weighted:active {
+    transform: none;
+  }
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--bone);
+  outline-offset: 3px;
+}
+
+/* Lenis smooth scroll base rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}

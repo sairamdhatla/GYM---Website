@@ -1,0 +1,6 @@
+{
+  "name": "Orugallu's Gym",
+  "description": "Strength training in Warangal. Walk into the gym at 5 AM through one scroll-driven lift.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
